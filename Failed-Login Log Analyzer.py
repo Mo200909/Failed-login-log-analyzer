@@ -286,6 +286,13 @@ if __name__ == "__main__":
             sys.exit(1)
         print(f"[combined] wrote {combined_path}")
         events = parse_log(combined_path)
+    elif len(sys.argv) > 2 and sys.argv[1] == "logfile":
+        # logfile mode: analyze a real sshd auth log supplied by the user
+        try:
+            events = parse_log(sys.argv[2])
+        except FileNotFoundError:
+            print(f"[error] '{sys.argv[2]}' not found.")
+            sys.exit(1)
     else:
         log_path = generate_sample_log()
         events = parse_log(log_path)

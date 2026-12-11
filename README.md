@@ -15,23 +15,23 @@ A burst check, not a raw-count check: 5 fails in 10 seconds and 5 fails over 3 h
 
 **No arguments** — generates its own sample log (`sample_auth.log`) and analyzes that:
 ```bash
-python "Failed-Login_Log_Analyzer.py"
+python "Failed-Login Log Analyzer.py"
 ```
 
 **Against a real sshd-style log**:
 ```bash
-python "Failed-Login_Log_Analyzer.py" logfile your_auth.log
+python "Failed-Login Log Analyzer.py" logfile your_auth.log
 ```
 
 **Against the Kaggle "SSH Brute Force" dataset** ([download here](https://www.kaggle.com/datasets/lako65/ssh-brute-force-ipuserpassword)):
 ```bash
-python "Failed-Login_Log_Analyzer.py" kaggle brute_force_data.json
+python "Failed-Login Log Analyzer.py" kaggle brute_force_data.json
 ```
 If the file isn't found, the script prints the dataset link and exits instead of crashing.
 
 **Combined** — merges the kaggle attack data + a generated practice log into one real `.log` file on disk, then analyzes that:
 ```bash
-python "Failed-Login_Log_Analyzer.py" combined brute_force_data.json
+python "Failed-Login Log Analyzer.py" combined brute_force_data.json
 ```
 Writes `combined_auth.log` in the current directory. Same missing-file behavior as `kaggle` mode above.
 
@@ -62,7 +62,7 @@ Change these two constants to tune sensitivity.
 
 | File | Purpose |
 |---|---|
-| `Failed-Login_Log_Analyzer.py` | Main script — generator, parser, analyzer, report |
+| `Failed-Login Log Analyzer.py` | Main script — generator, parser, analyzer, report |
 | `sample_auth.log` | Example output of `generate_sample_log()` |
 | `combined_auth.log` | Written by `combined` mode — practice log + kaggle attack traffic merged |
 | `brute_force_data.json` | Kaggle dataset (not included — [source](https://www.kaggle.com/datasets/lako65/ssh-brute-force-ipuserpassword)) |
